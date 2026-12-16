@@ -18,14 +18,14 @@ from prompt_intelligence.report import render, report
 with TemporaryDirectory() as directory:
     ledger = Path(directory) / "example.jsonl"
     record(ledger, "intention", source="demo", run_id="r1",
-           intent_id="I01", intent_version=1, text="Keep the existing API.")
+           intent_id="I01", intent_version=1, text="Let the previous client read the new export without changes.")
     record(ledger, "verdict", source="demo", run_id="r1", stage="test",
-           review_type="stage", decision="accept", reason="The old client passed.",
+           review_type="stage", decision="accept", reason="The unchanged client read the exported records correctly.",
            assessments={"I01": {"status": "verified", "evidence_ids": ["test-42"]}})
     print(render(report(ledger, "r1")))
 ```
 
-The report shows the reviewer’s verdict and the reference `test-42`. The reader still needs to check the evidence. Keep ledgers and reports private because they can include user requests and corrections.
+The report shows the reviewer’s verdict and an illustrative reference, `test-42`. In a real review, inspect the referenced evidence. A successful read leaves writing unverified. Keep ledgers and reports private because they can include user requests and corrections.
 
 ## Use it in a host
 
