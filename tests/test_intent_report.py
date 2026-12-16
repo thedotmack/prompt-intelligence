@@ -48,3 +48,24 @@ class IntentReport(unittest.TestCase):
         with self.assertRaises(LedgerError):
             report(self.path, 'demo')
         self.assertNotIn('Other', render(report(self.path, 'demo', 'example')))
+
+
+class SchemaCompatibility(unittest.TestCase):
+    def test_reads_schema_one_from_cmem_build(self):
+        # Synthetic records written by CMEM Build at baf6527, before extraction.
+        rows = (
+            '{"at": "2026-12-15T00:00:00+00:00", "id": "i1", "intent_id": "I01", "intent_version":'
+            ' 1, "run_id": "demo", "schema": 1, "source": "cmem-build", "text": "Keep the original'
+            ' intent.", "type": "intention"}\n'
+            '{"assessments": {"I01": {"evidence_ids": ["e1"], "status": "verified"}}, "at": '
+            '"2026-12-15T00:01:00+00:00", "decision": "accept", "id": "v1", "reason": '
+            '"Confirmed.", "review_type": "stage", "run_id": "demo", "schema": 1, "source": '
+            '"cmem-build", "stage": "do", "type": "verdict"}\n'
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'old.jsonl'
+            path.write_text(rows, encoding='utf-8')
+            item = report(path, 'demo')['intentions']['I01']
+            self.assertEqual(item['text'], 'Keep the original intent.')
+            self.assertEqual(item['status'], 'verified')
+            self.assertEqual(item['evidence_ids'], ['e1'])

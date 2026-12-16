@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-intelligence"
+version = "0.1.0"
+description = "A local ledger, reviewer skill and evidence reports for agent workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.urls]
+Repository = "https://github.com/thedotmack/prompt-intelligence"
+
+[tool.setuptools]
+packages = ["prompt_intelligence"]
+
+[tool.setuptools.package-data]
+prompt_intelligence = ["README.md", "skills/prompt-intelligence/SKILL.md"]
